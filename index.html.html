@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>膝关节评估助手</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px; margin: 0;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #6b7280;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #d1d5db;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        h1 { text-align: center; color: var(--primary); font-size: 1.5rem; margin-bottom: 10px; }
+        .instruction { text-align: center; color: #4b5563; font-size: 0.95rem; margin-bottom: 20px; }
+        
+        .q-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            border: 1px solid #f3f4f6;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .q-item:hover { background-color: #f0f4ff; border-color: #dbeafe; }
+        .q-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .q-item label { cursor: pointer; flex: 1; font-size: 0.95rem; line-height: 1.4; font-weight: 500; }
+        
+        .btn {
+            display: block; width: 100%; padding: 16px;
+            background-color: var(--primary); color: white;
+            border: none; border-radius: 8px;
+            font-size: 1.1rem; font-weight: bold; cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background-color: #1d4ed8; }
+
+        #resultArea { display: none; margin-top: 20px; border-top: 4px solid var(--primary); }
+        .diag-text { font-size: 1rem; color: #374151; margin-bottom: 10px; }
+        .rec-box {
+            font-size: 1.25rem; color: var(--primary); font-weight: 800;
+            padding: 18px; border: 2px dashed var(--primary);
+            border-radius: 8px; background-color: #eff6ff; margin-top: 10px;
+        }
+        .professional-note { font-size: 0.85rem; color: #9ca3af; margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>膝关节智能评估助手</h1>
+        
+        <div class="disclaimer">
+            <strong>说明：</strong>本评估仅用于仪器治疗参数选择的辅助参考，不构成临床医疗诊断建议。如有严重不适，请咨询专业医疗机构。
+        </div>
+
+        <p class="instruction">请根据您的实际症状进行<strong>多选</strong>：</p>
+        
+        <div id="questions-container">
+            <div class="q-item">
+                <input type="checkbox" id="q1">
+                <label for="q1">总是感到膝盖疼痛</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q2">
+                <label for="q2">扭转膝盖时，感重度或以上疼痛</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q3">
+                <label for="q3">扭转膝盖时，感中度疼痛</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q4">
+                <label for="q4">跪姿时，感中度或以上困难</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q5">
+                <label for="q5">下蹲时，感重度或以上困难</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q6">
+                <label for="q6">下蹲时，感中度困难</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q7">
+                <label for="q7">长时间站立后疼痛加重</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q8">
+                <label for="q8">疼痛位置位于膝盖后侧 (Posterior)</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q9">
+                <label for="q9">上下楼梯时，感中度或以上疼痛</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q10">
+                <label for="q10">能够经常完全弯曲膝盖</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q11">
+                <label for="q11">能够有时完全伸直膝盖</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q12">
+                <label for="q12">在站起或坐下过程中疼痛加重</label>
+            </div>
+
+            <div class="q-item">
+                <input type="checkbox" id="q13">
+                <label for="q13">髌腱处 (Patellar Tendon) 无明显痛点</label>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calculate()">生成建议方案</button>
+    </div>
+
+    <div id="resultArea" class="card">
+        <div class="diag-text" id="diagResult"></div>
+        <div style="font-weight:bold; color:#1f2937; margin-top:10px;">建议参数方案：</div>
+        <div id="recommendation" class="rec-box"></div>
+        <p class="professional-note">※ 以上建议仅供物理因子治疗参数设定参考</p>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    let syn = 0;
+    let car = 0;
+
+    // 滑膜计分逻辑
+    if(document.getElementById('q1').checked) syn++;
+    if(document.getElementById('q2').checked) syn++;
+    if(document.getElementById('q4').checked) syn++;
+    if(document.getElementById('q5').checked || document.getElementById('q6').checked) syn++;
+    if(document.getElementById('q7').checked) syn++;
+    if(document.getElementById('q8').checked) syn++;
+
+    // 软骨计分逻辑
+    if(document.getElementById('q9').checked) car++;
+    if(document.getElementById('q2').checked || document.getElementById('q3').checked) car++;
+    if(document.getElementById('q10').checked) car++;
+    if(document.getElementById('q11').checked) car++;
+    if(document.getElementById('q4').checked) car++;
+    if(document.getElementById('q5').checked) car++;
+    if(document.getElementById('q12').checked) car++;
+    if(document.getElementById('q13').checked) car++;
+
+    const isSyn = syn >= 3;
+    const isCar = car >= 3;
+    
+    // 委婉的专业判定描述
+    let diagDesc = "";
+    if (isSyn && isCar) diagDesc = "评估结果：提示滑膜受累可能，合并软骨退行性表现。";
+    else if (isSyn) diagDesc = "评估结果：提示滑膜受累可能。";
+    else if (isCar) diagDesc = "评估结果：提示存在软骨退行性表现。";
+    else diagDesc = "评估结果：未见明显滑膜或软骨退变征象。";
+
+    // 推荐模式
+    let recText = "";
+    if (isSyn && isCar) recText = "模式 A (30min) + 模式 B (40min)";
+    else if (isSyn) recText = "模式 A (30min)";
+    else if (isCar) recText = "模式 B (40min)";
+    else recText = "模式 C 或 膝盖拔罐 (Knee cupping)";
+
+    document.getElementById('resultArea').style.display = 'block';
+    document.getElementById('diagResult').innerText = diagDesc;
+    document.getElementById('recommendation').innerText = recText;
+    
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
